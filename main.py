@@ -24,6 +24,10 @@ def main() -> None:
         raise SystemExit("entry length %d outside 1-199" % len(LINE))
     if "\n" in LINE or not LINE.strip():
         raise SystemExit("entry is not exactly one non-blank line")
+    if LINE != LINE.strip() or not LINE.endswith("."):
+        raise SystemExit("entry must have no surrounding whitespace and end with a period")
+    if len(LINE.encode("utf-8")) != len(LINE):
+        raise SystemExit("entry must be ASCII-only so bytes equal characters (tie-break)")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
